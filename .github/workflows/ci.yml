@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Compile
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgtk2.0-dev
+          cd work/src
+          gcc -w -o votes *.c $(pkg-config --cflags --libs gtk+-2.0) -export-dynamic -I. \
+            -DPACKAGE_LOCALE_DIR='""' -DPACKAGE_DATA_DIR='"/usr/share"' -DGETTEXT_PACKAGE='"work"' -DPACKAGE='"work"'
