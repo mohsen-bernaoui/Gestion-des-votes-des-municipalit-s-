@@ -6,13 +6,14 @@ permissions:
   contents: read
 jobs:
   build:
-    name: Compile
+    name: Test, build and click through
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq libgtk2.0-dev
-          cd work/src
-          gcc -w -o votes *.c $(pkg-config --cflags --libs gtk+-2.0) -export-dynamic -I. \
-            -DPACKAGE_LOCALE_DIR='""' -DPACKAGE_DATA_DIR='"/usr/share"' -DGETTEXT_PACKAGE='"work"' -DPACKAGE='"work"'
+      - run: docker build -t votes-shot tests
+      - run: docker run --rm -v "$PWD:/src:ro" votes-shot bash -c "cp -r /src /tmp/unit && make -C /tmp/unit test"
+      - run: docker run --rm -v "$PWD:/src" votes-shot bash /src/tests/screens.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: docs/*.png

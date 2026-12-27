@@ -36,25 +36,31 @@ create_fenetre_gestion (void)
   GtkWidget *liste_gestion;
 
   fenetre_gestion = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title (GTK_WINDOW (fenetre_gestion), _("gestion_bv"));
+  gtk_window_set_title (GTK_WINDOW (fenetre_gestion), _("Gestion des bureaux de vote"));
 
   fixed1 = gtk_fixed_new ();
   gtk_widget_show (fixed1);
   gtk_container_add (GTK_CONTAINER (fenetre_gestion), fixed1);
 
-  retour_admin = gtk_button_new_with_mnemonic (_("Admin"));
+  retour_admin = gtk_button_new_with_mnemonic (_("Quitter"));
   gtk_widget_show (retour_admin);
   gtk_fixed_put (GTK_FIXED (fixed1), retour_admin, 8, 8);
   gtk_widget_set_size_request (retour_admin, 66, 29);
 
   ajout_gestoin = gtk_button_new_with_mnemonic (_("Ajouter un bureau de vote"));
   gtk_widget_show (ajout_gestoin);
-  gtk_fixed_put (GTK_FIXED (fixed1), ajout_gestoin, 344, 416);
+  gtk_fixed_put (GTK_FIXED (fixed1), ajout_gestoin, 172, 170);
   gtk_widget_set_size_request (ajout_gestoin, 224, 72);
+
+  GtkWidget *titre = gtk_label_new (NULL);
+  gtk_label_set_markup (GTK_LABEL (titre), "<span size=\"xx-large\" weight=\"bold\">Bureaux de vote</span>");
+  gtk_widget_show (titre);
+  gtk_fixed_put (GTK_FIXED (fixed1), titre, 84, 80);
+  gtk_widget_set_size_request (titre, 400, 48);
 
   liste_gestion = gtk_button_new_with_mnemonic (_("Liste des bureaux de vote"));
   gtk_widget_show (liste_gestion);
-  gtk_fixed_put (GTK_FIXED (fixed1), liste_gestion, 96, 416);
+  gtk_fixed_put (GTK_FIXED (fixed1), liste_gestion, 172, 262);
   gtk_widget_set_size_request (liste_gestion, 208, 72);
 
   g_signal_connect ((gpointer) retour_admin, "clicked",
@@ -137,7 +143,7 @@ create_fenetre_ajout_bv (void)
   gtk_widget_set_size_request (ajout_num_obs_bv, 408, 35);
   gtk_entry_set_invisible_char (GTK_ENTRY (ajout_num_obs_bv), 8226);
 
-  label6 = gtk_label_new (_("numbre Observateur"));
+  label6 = gtk_label_new (_("Nombre d'observateurs"));
   gtk_widget_show (label6);
   gtk_fixed_put (GTK_FIXED (fixed2), label6, 16, 368);
   gtk_widget_set_size_request (label6, 200, 56);
@@ -172,7 +178,7 @@ create_fenetre_ajout_bv (void)
   gtk_widget_show (combo_ajout_ecole);
   gtk_fixed_put (GTK_FIXED (fixed2), combo_ajout_ecole, 184, 208);
   gtk_widget_set_size_request (combo_ajout_ecole, 144, 31);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (combo_ajout_ecole), _("Esprit\t"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (combo_ajout_ecole), _("Esprit"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (combo_ajout_ecole), _("Tekup"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (combo_ajout_ecole), _("Sesame"));
 
@@ -421,7 +427,7 @@ create_fenetre_modfi_bv (void)
   gtk_widget_show (combo_modif_ecole_bv);
   gtk_fixed_put (GTK_FIXED (fixed4), combo_modif_ecole_bv, 192, 192);
   gtk_widget_set_size_request (combo_modif_ecole_bv, 144, 31);
-  gtk_combo_box_append_text (GTK_COMBO_BOX (combo_modif_ecole_bv), _("Esprit\t"));
+  gtk_combo_box_append_text (GTK_COMBO_BOX (combo_modif_ecole_bv), _("Esprit"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (combo_modif_ecole_bv), _("Tekup"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (combo_modif_ecole_bv), _("Sesame"));
 
