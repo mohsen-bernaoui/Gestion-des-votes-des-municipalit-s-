@@ -47,7 +47,7 @@ int affiche_bureau(GtkWidget *liste){
 
 	FILE *f;
 
-	store=gtk_tree_view_get_model(liste);
+	store=GTK_LIST_STORE(gtk_tree_view_get_model(GTK_TREE_VIEW(liste)));
 	
 	
 
@@ -165,7 +165,7 @@ int vider(GtkWidget *liste){
 
 	FILE *f;
 
-	store=gtk_tree_view_get_model(liste);
+	store=GTK_LIST_STORE(gtk_tree_view_get_model(GTK_TREE_VIEW(liste)));
 	
 	
 

@@ -25,7 +25,7 @@ on_ajout_gestoin_clicked               (GtkButton       *button,
     GtkWidget *fenetre_ajout_bv;
 	GtkWidget *fenetre_gestion;
 	
-	fenetre_gestion=lookup_widget(button,"fenetre_gestion");
+	fenetre_gestion=lookup_widget(GTK_WIDGET(button),"fenetre_gestion");
 	gtk_widget_destroy(fenetre_gestion);
 
 	fenetre_ajout_bv=create_fenetre_ajout_bv();
@@ -40,7 +40,7 @@ on_liste_gestion_clicked               (GtkButton       *button,
     GtkWidget *fenetre_liste_bv;
 	GtkWidget *fenetre_gestion;
 	
-	fenetre_gestion=lookup_widget(button,"fenetre_gestion");
+	fenetre_gestion=lookup_widget(GTK_WIDGET(button),"fenetre_gestion");
 	gtk_widget_destroy(fenetre_gestion);
 
 	fenetre_liste_bv=create_fenetre_liste_bv();
@@ -56,7 +56,7 @@ on_retour_to_gestion_from_ajout_clicked
     GtkWidget *fenetre_ajout_bv;
 	GtkWidget *fenetre_gestion;
 	
-	fenetre_ajout_bv=lookup_widget(button,"fenetre_ajout_bv");
+	fenetre_ajout_bv=lookup_widget(GTK_WIDGET(button),"fenetre_ajout_bv");
 	gtk_widget_destroy(fenetre_ajout_bv);
 
 	fenetre_gestion=create_fenetre_gestion();
@@ -71,7 +71,7 @@ on_liste_to_liste_from_ajout_clicked   (GtkButton       *button,
     GtkWidget *fenetre_ajout_bv;
 	GtkWidget *fenetre_liste_bv;
 	
-	fenetre_ajout_bv=lookup_widget(button,"fenetre_ajout_bv");
+	fenetre_ajout_bv=lookup_widget(GTK_WIDGET(button),"fenetre_ajout_bv");
 	gtk_widget_destroy(fenetre_ajout_bv);
 
 	fenetre_liste_bv=create_fenetre_liste_bv();
@@ -99,20 +99,20 @@ on_ajout_bv_clicked                    (GtkButton       *button,
 	
 
 	
-	fenetre_ajout_bv=lookup_widget(button,"fenetre_ajout_bv");
+	fenetre_ajout_bv=lookup_widget(GTK_WIDGET(button),"fenetre_ajout_bv");
 
 
-	id_b_v=lookup_widget(button,"ajout_id_bv");
+	id_b_v=lookup_widget(GTK_WIDGET(button),"ajout_id_bv");
 
-	municipalite=lookup_widget(button,"combo_ajout_muni");
+	municipalite=lookup_widget(GTK_WIDGET(button),"combo_ajout_muni");
 
-	ecole=lookup_widget(button,"combo_ajout_ecole");
+	ecole=lookup_widget(GTK_WIDGET(button),"combo_ajout_ecole");
 
-	salle=lookup_widget(button,"combo_ajout_salle");
+	salle=lookup_widget(GTK_WIDGET(button),"combo_ajout_salle");
 
-	cap_bureau=lookup_widget(button,"ajout_cap_bv");
+	cap_bureau=lookup_widget(GTK_WIDGET(button),"ajout_cap_bv");
 
-	cap_obs=lookup_widget(button,"ajout_num_obs_bv");
+	cap_obs=lookup_widget(GTK_WIDGET(button),"ajout_num_obs_bv");
 
 
 	strcpy(b_v.ID_bureau_vote,gtk_entry_get_text(GTK_ENTRY(id_b_v)));
@@ -134,7 +134,7 @@ on_ajout_bv_clicked                    (GtkButton       *button,
 
 	GtkWidget *erreur_bv;
 
-    erreur_bv=lookup_widget(button,"erreur_bv");
+    erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 
 	erreur_bv=create_erreur_bv();
 
@@ -152,7 +152,7 @@ on_ajout_bv_clicked                    (GtkButton       *button,
 
 									printf("\n echec ajout 1 \n");
 									
-									erreur_bv=lookup_widget(button,"erreur_bv");
+									erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 
 									erreur_bv=create_erreur_bv();
 
@@ -170,7 +170,7 @@ on_ajout_bv_clicked                    (GtkButton       *button,
 
       
 
-		fenetre_ajout_bv=lookup_widget(button,"fenetre_ajout_bv");
+		fenetre_ajout_bv=lookup_widget(GTK_WIDGET(button),"fenetre_ajout_bv");
 		
 		gtk_widget_destroy(fenetre_ajout_bv);
 		
@@ -202,7 +202,7 @@ on_retour_from_liste_to_gestion_clicked
     GtkWidget *fenetre_gestion;
 	GtkWidget *fenetre_liste_bv;
 	
-	fenetre_liste_bv=lookup_widget(button,"fenetre_liste_bv");
+	fenetre_liste_bv=lookup_widget(GTK_WIDGET(button),"fenetre_liste_bv");
 	gtk_widget_destroy(fenetre_liste_bv);
 
 	fenetre_gestion=create_fenetre_gestion();
@@ -223,7 +223,7 @@ on_recherche_bv_liste_clicked          (GtkButton       *button,
 	bureau_vote b_v;
     
 
-    choix=lookup_widget(button,"choix_id_bv");
+    choix=lookup_widget(GTK_WIDGET(button),"choix_id_bv");
 
     strcpy(id,gtk_entry_get_text(GTK_ENTRY(choix)));
     
@@ -243,7 +243,7 @@ on_recherche_bv_liste_clicked          (GtkButton       *button,
 
                     GtkWidget *erreur_bv;
 
-                    erreur_bv=lookup_widget(button,"erreur_bv");
+                    erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 
 	                erreur_bv=create_erreur_bv();
 
@@ -260,7 +260,7 @@ on_modif_bv_to_modif_clicked           (GtkButton       *button,
     GtkWidget *fenetre_modfi_bv;
 	GtkWidget *fenetre_liste_bv;
 	
-	fenetre_liste_bv=lookup_widget(button,"fenetre_liste_bv");
+	fenetre_liste_bv=lookup_widget(GTK_WIDGET(button),"fenetre_liste_bv");
 	gtk_widget_destroy(fenetre_liste_bv);
 
 	fenetre_modfi_bv=create_fenetre_modfi_bv();
@@ -275,7 +275,7 @@ on_ajout_from_liste_ajout_clicked      (GtkButton       *button,
     GtkWidget *fenetre_ajout_bv;
 	GtkWidget *fenetre_liste_bv;
 	
-	fenetre_liste_bv=lookup_widget(button,"fenetre_liste_bv");
+	fenetre_liste_bv=lookup_widget(GTK_WIDGET(button),"fenetre_liste_bv");
 	gtk_widget_destroy(fenetre_liste_bv);
 
 	fenetre_ajout_bv=create_fenetre_ajout_bv();
@@ -294,9 +294,9 @@ on_sup_bv_clicked                      (GtkButton       *button,
     GtkWidget *choix;
 	GtkWidget *fenetre_liste_bv;
     
-	fenetre_liste_bv=lookup_widget(button,"fenetre_liste_bv");
+	fenetre_liste_bv=lookup_widget(GTK_WIDGET(button),"fenetre_liste_bv");
 	
-    choix=lookup_widget(button,"choix_id_bv");
+    choix=lookup_widget(GTK_WIDGET(button),"choix_id_bv");
 
     strcpy(id,gtk_entry_get_text(GTK_ENTRY(choix)));
     
@@ -312,7 +312,7 @@ on_sup_bv_clicked                      (GtkButton       *button,
 
                     	GtkWidget *erreur_bv;
 
-                        erreur_bv=lookup_widget(button,"erreur_bv");
+                        erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 
 	                    erreur_bv=create_erreur_bv();
 
@@ -333,13 +333,13 @@ on_actualiser_clicked                  (GtkButton       *button,
 
 	int x;
 
-	w=lookup_widget(button,"fenetre_liste_bv");
+	w=lookup_widget(GTK_WIDGET(button),"fenetre_liste_bv");
 	fenetre_liste_bv=create_fenetre_liste_bv();
 
 	gtk_widget_show(fenetre_liste_bv);
 
 	gtk_widget_hide(w);
-	treeview1=lookup_widget(fenetre_liste_bv,"treeview1");
+	treeview1=lookup_widget(GTK_WIDGET(fenetre_liste_bv),"treeview1");
 
 	x=vider(treeview1);
 
@@ -366,7 +366,7 @@ on_retour_from_modif_to_liste_clicked  (GtkButton       *button,
     GtkWidget *fenetre_modfi_bv;
 	GtkWidget *fenetre_liste_bv;
 	
-	fenetre_modfi_bv=lookup_widget(button,"fenetre_modfi_bv");
+	fenetre_modfi_bv=lookup_widget(GTK_WIDGET(button),"fenetre_modfi_bv");
 	gtk_widget_destroy(fenetre_modfi_bv);
 
 	fenetre_liste_bv=create_fenetre_liste_bv();
@@ -401,22 +401,22 @@ on_modif_bv_clicked                    (GtkButton       *button,
 
 	
     
-	fenetre_liste_bv=lookup_widget(button,"fenetre_liste_bv");
+	fenetre_liste_bv=lookup_widget(GTK_WIDGET(button),"fenetre_liste_bv");
 
 	
-	fenetre_modfi_bv=lookup_widget(button,"fenetre_modfi_bv");
+	fenetre_modfi_bv=lookup_widget(GTK_WIDGET(button),"fenetre_modfi_bv");
 
-	id_b_v=lookup_widget(button,"modif_id_bv");    
+	id_b_v=lookup_widget(GTK_WIDGET(button),"modif_id_bv");    
 
-	municipalite=lookup_widget(button,"combo_modif_muni_bv");
+	municipalite=lookup_widget(GTK_WIDGET(button),"combo_modif_muni_bv");
 
-	ecole=lookup_widget(button,"combo_modif_ecole_bv");
+	ecole=lookup_widget(GTK_WIDGET(button),"combo_modif_ecole_bv");
 
-	salle=lookup_widget(button,"combo_modif_salle_bv");
+	salle=lookup_widget(GTK_WIDGET(button),"combo_modif_salle_bv");
 
-	cap_bureau=lookup_widget(button,"modif_cap_bv_modif");
+	cap_bureau=lookup_widget(GTK_WIDGET(button),"modif_cap_bv_modif");
 
-	cap_obs=lookup_widget(button,"modif_obs_bv");
+	cap_obs=lookup_widget(GTK_WIDGET(button),"modif_obs_bv");
 
 
 	strcpy(nouv.ID_bureau_vote,gtk_entry_get_text(GTK_ENTRY(id_b_v)));
@@ -437,7 +437,7 @@ on_modif_bv_clicked                    (GtkButton       *button,
 
 	if ( (strlen(nouv.ID_bureau_vote)==0) ||  (strlen(nouv.cap_bureau_vote)==0) || (strlen(nouv.observateur)==0) ) 
 	{
-    erreur_bv=lookup_widget(button,"erreur_bv");
+    erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 
 	erreur_bv=create_erreur_bv();
 
@@ -458,7 +458,7 @@ on_modif_bv_clicked                    (GtkButton       *button,
 
                     	GtkWidget *erreur_bv;
 
-                        erreur_bv=lookup_widget(button,"erreur_bv");
+                        erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 
 	                    erreur_bv=create_erreur_bv();
 
@@ -496,7 +496,7 @@ on_modif_bv_clicked                    (GtkButton       *button,
 					else {
 						printf("\n echec modif \n");
 
-                        erreur_bv=lookup_widget(button,"erreur_bv");
+                        erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 
 	                    erreur_bv=create_erreur_bv();
 
@@ -516,7 +516,7 @@ on_aff_from_modif_to_liste_clicked     (GtkButton       *button,
     GtkWidget *fenetre_modfi_bv;
 	GtkWidget *fenetre_liste_bv;
 	
-	fenetre_modfi_bv=lookup_widget(button,"fenetre_modfi_bv");
+	fenetre_modfi_bv=lookup_widget(GTK_WIDGET(button),"fenetre_modfi_bv");
 	gtk_widget_destroy(fenetre_modfi_bv);
 
 	fenetre_liste_bv=create_fenetre_liste_bv();
@@ -530,7 +530,7 @@ on_retour_erreur_bv_clicked            (GtkButton       *button,
 {
     GtkWidget *erreur_bv;
 
-    erreur_bv=lookup_widget(button,"erreur_bv");
+    erreur_bv=lookup_widget(GTK_WIDGET(button),"erreur_bv");
 	gtk_widget_destroy(erreur_bv);
 }
 
